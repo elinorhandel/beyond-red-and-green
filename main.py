@@ -9,6 +9,75 @@ HOW TO USE THIS FILE
   bottom: the dataclasses MUST be done first or nothing else will run.
 - The images were made by make_plates.py (already run; see that file).
 """
+# ---------------------------------------------------------------------------
+# DONE FOR YOU: site theme, written in CSS (not covered in class).
+# CSS rules have the form:  what-to-style { property: value; }
+# ".drafter-body--" is the box Drafter puts every page inside, so
+# ".drafter-body-- h1" means "every big Header on the site", and so on.
+# Colors are written as hex codes: #2f5d8c is the dark blue accent.
+# One accent color only, so the page doesn't distract from the test plates.
+# ---------------------------------------------------------------------------
+THEME_CSS = """
+/* White page with a thin blue bar across the top */
+body {
+    background-color: #ffffff;
+    border-top: 8px solid #2f5d8c;
+}
+/* Center everything in a column no wider than 760 pixels */
+.drafter-body-- {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+    text-align: center;
+    color: #2b2f36;
+}
+/* Page titles: blue and a bit smaller than Drafter's default */
+.drafter-body-- h1 {
+    font-size: 2.6rem !important;
+    color: #2f5d8c;
+    margin-bottom: 0.2em;
+}
+/* Section titles (Header level 2) get a light line under them */
+.drafter-body-- h2 {
+    font-size: 1.5rem;
+    color: #2f5d8c;
+    margin-top: 1.4em;
+    padding-bottom: 0.2em;
+    border-bottom: 2px solid #e3e9f1;
+}
+.drafter-body-- p { margin: 0.6em 0; }
+/* Bulleted lists stay left-aligned but sit in the center of the page */
+.drafter-body-- ul {
+    display: table;
+    text-align: left;
+    margin: 0.4em auto 1em;
+}
+/* Rounded blue buttons that get darker when you hover over them */
+.drafter-body-- button {
+    background-color: #2f5d8c;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+}
+.drafter-body-- button:hover { background-color: #234a72; }
+/* A soft blue outline on the box you're typing in */
+.drafter-body-- input:focus,
+.drafter-body-- select:focus {
+    outline: 3px solid #a9c3de;
+    border-color: #2f5d8c;
+}
+/* Test plates: centered, round, with a soft shadow */
+.drafter-body-- img {
+    display: block;
+    margin: 16px auto;
+    border-radius: 50%;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+/* Results table: centered with a blue header row */
+.drafter-body-- table { margin: 1em auto; }
+.drafter-body-- th { background-color: #2f5d8c; }
+"""
+add_website_css(THEME_CSS)
 from drafter import *
 from dataclasses import dataclass
 
