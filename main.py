@@ -259,6 +259,9 @@ def index(state: State) -> Page:
         Button("Start the Test", start_test),
         Button("Instructions", instructions),
         Button("Learn More", learn_more),
+        change_color(Paragraph(Link("Repository for Website", 
+                       "https://docs.google.com/document/d/1tb73FsWkPoNnfXmIkyW7IamPPJP"
+                       "cm5VzQ8QVxyPDgdQ/edit?usp=sharing")), #6b7280),
     ])
 
 
