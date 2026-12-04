@@ -3,10 +3,6 @@ Color Vision Check - a Drafter website that screens for red-green,
 blue-yellow, and total color blindness using dotted test images.
 
 HOW TO USE THIS FILE
-- Parts marked "DONE FOR YOU" are the harder parts. Read the comments so
-  you understand them (you'll explain your site in your video!).
-- Parts marked "TODO" are yours, like a homework problem. Work top to
-  bottom: the dataclasses MUST be done first or nothing else will run.
 - The images were made by make_plates.py (already run; see that file).
 """
 # ---------------------------------------------------------------------------
