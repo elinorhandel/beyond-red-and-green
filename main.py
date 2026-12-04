@@ -40,8 +40,8 @@ set_site_information(
              "eye-conditions-and-diseases/color-blindness",
              "Machado, Oliveira & Fernandes (2009), A Physiologically-based "
              "Model for Simulation of Color Vision Deficiency"],
-    planning=["https://docs.google.com/document/d/1tb73FsWkPoNnfXmIk"
-              "yW7IamPPJPcm5VzQ8QVxyPDgdQ/edit?usp=sharing"],
+    planning=["https://docs.google.com/document/d/1tb73FsW"
+              "kPoNnfXmIkyW7IamPPJPcm5VzQ8QVxyPDgdQ/edit?usp=sharing"],
     links=["https://github.com/elinorhandel/beyond-red-and-green",
            "YOUR VIDEO LINK"]
 )
