@@ -17,6 +17,37 @@ HOW TO USE THIS FILE
 # Colors are written as hex codes: #2f5d8c is the dark blue accent.
 # One accent color only, so the page doesn't distract from the test plates.
 # ---------------------------------------------------------------------------
+
+from drafter import *
+from dataclasses import dataclass
+
+
+# ---------------------------------------------------------------------------
+# Global constants (allowed by the rules because they never change)
+# ---------------------------------------------------------------------------
+TEST_TYPES = ["red-green", "blue-yellow", "total"]
+PASSING_PERCENT = 80   # below this, we recommend an eye doctor
+
+# TODO 1: Fill in your site information. Each argument is a string,
+# except `links`, which is a list of strings (put your video link there).
+set_website_title("Beyond Red & Green")
+set_site_information(
+    author="Elinor Handel <ehandel@udel.edu>",
+    description="This is color vision testing site that looks for red-green, "
+                "blue-yellow, and total color blindness and suggests "
+                "whether to see an eye doctor.",
+    sources=["https://www.nei.nih.gov/learn-about-eye-health/"
+             "eye-conditions-and-diseases/color-blindness",
+             "Machado, Oliveira & Fernandes (2009), A Physiologically-based "
+             "Model for Simulation of Color Vision Deficiency"],
+    planning=["https://github.com/elinorhandel/beyond-red-and-green/blob/main/"
+          "Repository.pdf"],
+    links=["https://github.com/YOUR-USERNAME/YOUR-REPO",
+           "YOUR VIDEO LINK"]
+)
+hide_debug_information()
+set_website_framed(False)
+
 THEME_CSS = """
 /* White page with a thin blue bar across the top */
 body {
@@ -78,35 +109,6 @@ body {
 .drafter-body-- th { background-color: #2f5d8c; }
 """
 add_website_css(THEME_CSS)
-from drafter import *
-from dataclasses import dataclass
-
-# ---------------------------------------------------------------------------
-# Global constants (allowed by the rules because they never change)
-# ---------------------------------------------------------------------------
-TEST_TYPES = ["red-green", "blue-yellow", "total"]
-PASSING_PERCENT = 80   # below this, we recommend an eye doctor
-
-# TODO 1: Fill in your site information. Each argument is a string,
-# except `links`, which is a list of strings (put your video link there).
-set_website_title("Beyond Red & Green")
-set_site_information(
-    author="Elinor Handel <ehandel@udel.edu>",
-    description="This is color vision testing site that looks for red-green, "
-                "blue-yellow, and total color blindness and suggests "
-                "whether to see an eye doctor.",
-    sources=["https://www.nei.nih.gov/learn-about-eye-health/"
-             "eye-conditions-and-diseases/color-blindness",
-             "Machado, Oliveira & Fernandes (2009), A Physiologically-based "
-             "Model for Simulation of Color Vision Deficiency"],
-    planning=["https://github.com/elinorhandel/beyond-red-and-green/blob/main/"
-          "Repository.pdf"],
-    links=["https://github.com/YOUR-USERNAME/YOUR-REPO",
-           "YOUR VIDEO LINK"]
-)
-hide_debug_information()
-set_website_framed(False)
-
 # ---------------------------------------------------------------------------
 # Dataclasses
 # ---------------------------------------------------------------------------
@@ -234,6 +236,11 @@ def feedback_page(state: State, plate: Plate) -> Page:
 @route
 def index(state: State) -> Page:
     """Show the home page with the name, test type, and feedback inputs."""
+    repo_link = Link("A Little Look Behind the Scenes",
+                     "https://docs.google.com/document/d/1tb73FsWkPoNnfXmIk"
+                     "yW7IamPPJPcm5VzQ8QVxyPDgdQ/edit?usp=sharing")
+    repo_link = change_color(repo_link, "#6b7280")
+    repo_link = small_font(repo_link)
     # TODO 6: Return a Page with:
     #   - a Header with your site's name and a short welcome sentence
     #   - "Your name:" and TextBox("name", state.user_name)
@@ -259,9 +266,7 @@ def index(state: State) -> Page:
         Button("Start the Test", start_test),
         Button("Instructions", instructions),
         Button("Learn More", learn_more),
-        change_color(Paragraph(Link("Repository for Website", 
-                       "https://docs.google.com/document/d/1tb73FsWkPoNnfXmIkyW7IamPPJP"
-                       "cm5VzQ8QVxyPDgdQ/edit?usp=sharing")), #6b7280),
+        Paragraph(repo_link),
     ])
 
 
@@ -491,4 +496,3 @@ assert_equal(percent_correct(0, 0), 0.0)
 assert_equal(percent_correct(4, 4), 100.0)
 # DONE FOR YOU: starts the website with an empty State.
 start_server(blank_state())
-
