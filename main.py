@@ -38,7 +38,7 @@ set_site_information(
     planning=["https://docs.google.com/document/d/1tb73FsW"
               "kPoNnfXmIkyW7IamPPJPcm5VzQ8QVxyPDgdQ/edit?usp=sharing"],
     links=["https://github.com/elinorhandel/beyond-red-and-green",
-           "VIDEO LINK"]
+           "https://drive.google.com/file/d/1x3ghaadfPATbwOTcSIw8GxJtrid1J5G_/view?usp=drive_link"]
 )
 hide_debug_information()
 set_website_framed(False)
